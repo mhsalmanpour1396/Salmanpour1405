@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="docTitle">یلدا - سلمانپور | اولین یلدای حرفه‌ای خانوادگی</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap');
+    :root {
+      --gold: #f5c85b;
+      --gold-bright: #ffe28a;
+      --crimson: #8f112d;
+      --emerald: #0f766e;
+      --bg-deep: #060913;
+    }
+    * { font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(circle at 12% 18%, rgba(143, 17, 45, 0.55), transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(245, 200, 91, 0.20), transparent 35%),
+        radial-gradient(circle at 75% 85%, rgba(15, 118, 110, 0.22), transparent 40%),
+        linear-gradient(140deg, #050811 0%, #0d1324 50%, #1c0814 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #fff3c4 0%, #f5c85b 48%, #d99726 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #ffe082 0%, #f5c85b 45%, #c9891b 100%);
+      color: #0b1120;
+      font-weight: 800;
+      box-shadow: 0 8px 24px -6px rgba(245, 200, 91, 0.45);
+      transition: all 0.22s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 14px 32px -6px rgba(245, 200, 91, 0.65);
+    }
+    .glass {
+      background: rgba(13, 19, 36, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(245, 200, 91, 0.24);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .glass-light {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: all 0.2s ease;
+    }
+    .vip-card {
+      background:
+        radial-gradient(circle at top left, rgba(245, 200, 91, 0.2), transparent 50%),
+        linear-gradient(135deg, #2d0916 0%, #0d1428 55%, #2a1c06 100%);
+      border: 2px solid rgba(245, 200, 91, 0.72);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65), inset 0 0 35px rgba(245, 200, 91, 0.14);
+    }
+    .glow-ring {
+      box-shadow: 0 0 0 1px rgba(245,200,91,0.35), 0 0 40px rgba(245,200,91,0.18);
+    }
+    .poll-bar {
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .particle {
+      position: fixed;
+      border-radius: 999px;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 0;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg) scale(0.6); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+    .hidden-view { display: none !important; }
+    @media print {
+      body * { visibility: hidden; }
+      #printableVipCard, #printableVipCard * { visibility: visible; }
+      #printableVipCard { position: fixed; inset: 20px; width: calc(100% - 40px); }
+    }
+  </style>
+</head>
+<body class="relative">
+  <div id="particles"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-6 py-3 rounded-2xl glass text-amber-200 font-bold shadow-2xl border border-amber-400/60 text-sm"></div>
+
+  <!-- Navigation -->
+  <header id="mainHeader" class="sticky top-0 z-50 glass border-b border-amber-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <button onclick="switchView('home')" class="flex items-center gap-3 group text-right">
+        <div id="navLogoContainer" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500/30 to-rose-900/50 border border-amber-400/60 flex items-center justify-center overflow-hidden shrink-0 shadow-lg">
+          <svg viewBox="0 0 64 64" class="w-8 h-8 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M24 14l4-6 4 6 4-6 4 6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M32 14c-12 0-20 9-20 21 0 11 8 20 20 20s20-9 20-20c0-12-8-21-20-21z" fill="rgba(245,200,91,0.2)"/>
+            <circle cx="26" cy="34" r="2.2" fill="currentColor"/>
+            <circle cx="38" cy="34" r="2.2" fill="currentColor"/>
+            <circle cx="32" cy="41" r="2.2" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <div id="navSiteTitle" class="text-lg sm:text-xl font-black gold-text">یلدا - سلمانپور</div>
+          <div id="navSiteSub" class="text-[11px] text-amber-100/75">اولین یلدای حرفه‌ای به میزبانی محمد حسین سلمانپور</div>
+        </div>
+      </button>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-200">
+        <a href="#details" onclick="switchView('home')" class="hover:text-amber-300 transition">مشخصات</a>
+        <a href="#countdown" onclick="switchView('home')" class="hover:text-amber-300 transition">شمارش معکوس</a>
+        <a href="#hafez" onclick="switchView('home')" class="hover:text-amber-300 transition">فال حافظ</a>
+        <a href="#poll" onclick="switchView('home')" class="hover:text-amber-300 transition">نظرسنجی</a>
+        <a href="#contact" onclick="switchView('home')" class="hover:text-amber-300 transition">پیام به مدیر</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btnNavLogin" onclick="handleAuthBtn()" class="gold-btn px-4 sm:px-5 py-2.5 rounded-xl text-sm whitespace-nowrap">
+          ورود مهمانان / مدیر
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: HOME ==================== -->
+  <main id="view-home" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+
+    <!-- Hero -->
+    <section class="grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-6 text-right order-2 lg:order-1">
+        <div id="heroBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/50 text-amber-200 text-xs sm:text-sm font-bold shadow">
+          🍉 ویژه شب یلدا • دورهمی بزرگ خانوادگی
+        </div>
+        <h1 id="heroTitle" class="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.2] gold-text">
+          میزبانی از خانواده بزرگ سلمانپور
+        </h1>
+        <p id="heroDesc" class="text-slate-200/90 text-base sm:text-lg leading-relaxed max-w-2xl">
+          اولین یلدا حرفه‌ای به میزبانی محمد حسین سلمانپور — شبی صمیمی، به‌یادماندنی و پر از شادی در بلندترین شب سال.
+        </p>
+
+        <div id="details" class="glass rounded-3xl p-5 sm:p-6 space-y-4 glow-ring">
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg shrink-0">🗓️</span>
+            <div>
+              <div class="text-xs text-amber-200/75">زمان مراسم</div>
+              <div id="evtDateText" class="font-bold text-white text-sm sm:text-base">دوشنبه ۳۰ آذر ۱۴۰۵ | از ساعت ۱۹:۳۰ تا ۲۰:۳۰</div>
+            </div>
+          </div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg shrink-0">📍</span>
+              <div>
+                <div class="text-xs text-amber-200/75">مکان برگزاری</div>
+                <div id="evtAddressText" class="font-bold text-white text-sm sm:text-base">کرج، مهرشهر، بلوار ارم، خیابان ۱۱۶، پلاک ۳۴۴، واحد ۴</div>
+              </div>
+            </div>
+            <button id="btnCopyAddr" onclick="copyAddress()" class="px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 text-xs font-bold shrink-0 transition">
+              کپی آدرس
+            </button>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-lg shrink-0">👑</span>
+            <div>
+              <div class="text-xs text-amber-200/75">میزبان و هماهنگی</div>
+              <div id="evtHostText" class="font-bold text-white text-sm sm:text-base">محمد حسین سلمانپور • ورود برای عموم خانواده سلمانپور آزاد است!</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button id="btnHeroPrimary" onclick="switchView('login')" class="gold-btn px-7 py-3.5 rounded-2xl text-base">
+            ورود به پنل و دریافت کارت VIP
+          </button>
+          <a id="btnHeroSecondary" href="#hafez" class="px-7 py-3.5 rounded-2xl glass hover:border-amber-400/70 font-bold text-amber-100 transition">
+            گرفتن فال حافظ
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 order-1 lg:order-2 flex justify-center">
+        <div class="relative w-full max-w-md rounded-3xl overflow-hidden border-2 border-amber-400/60 glow-ring bg-slate-900">
+          <img id="heroPosterImg" src="poster.jpg" alt="پوستر شب یلدا خانواده سلمانپور"
+               onerror="this.style.display='none'; document.getElementById('posterFallback').classList.remove('hidden');"
+               class="w-full h-auto object-cover" />
+          <div id="posterFallback" class="hidden p-10 text-center space-y-4 bg-gradient-to-b from-rose-950 via-slate-900 to-slate-950">
+            <div class="text-6xl">🍎🍉</div>
+            <div class="text-2xl font-black gold-text">یلدا - سلمانپور</div>
+            <p class="text-sm text-amber-100/75">فایل <code class="bg-black/40 px-2 py-0.5 rounded">poster.jpg</code> را کنار <code class="bg-black/40 px-2 py-0.5 rounded">index.html</code> بگذارید یا از پنل مدیر آدرس تصویر را تنظیم کنید.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Countdown -->
+    <section id="countdown" class="glass rounded-3xl p-6 sm:p-8 text-center space-y-6">
+      <div class="inline-block px-4 py-1 rounded-full bg-rose-500/20 border border-rose-400/35 text-rose-200 text-xs font-bold">زمان باقی‌مانده تا آغاز جشن</div>
+      <h2 class="text-2xl sm:text-3xl font-black gold-text">شمارش معکوس تا بلندترین شب سال</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl mx-auto">
+        <div class="glass-light rounded-2xl p-5 border-amber-400/25"><div id="cdDays" class="text-4xl font-black text-amber-300">--</div><div class="text-xs text-slate-300 mt-1">روز</div></div>
+        <div class="glass-light rounded-2xl p-5 border-amber-400/25"><div id="cdHours" class="text-4xl font-black text-amber-300">--</div><div class="text-xs text-slate-300 mt-1">ساعت</div></div>
+        <div class="glass-light rounded-2xl p-5 border-amber-400/25"><div id="cdMins" class="text-4xl font-black text-amber-300">--</div><div class="text-xs text-slate-300 mt-1">دقیقه</div></div>
+        <div class="glass-light rounded-2xl p-5 border-amber-400/25"><div id="cdSecs" class="text-4xl font-black text-amber-300">--</div><div class="text-xs text-slate-300 mt-1">ثانیه</div></div>
+      </div>
+    </section>
+
+    <!-- Improved Hafez Fal -->
+    <section id="hafez" class="glass rounded-3xl p-6 sm:p-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-black gold-text">فال حافظ اختصاصی شب یلدا</h2>
+          <p class="text-sm text-slate-300 mt-1">نیت کنید و با یک کلیک فال اختصاصی خود را همراه با تعبیر دقیق دریافت کنید.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button onclick="copyHafezFal()" class="px-4 py-3 rounded-2xl glass-light hover:border-amber-400/60 text-amber-200 text-xs font-bold">
+            کپی فال
+          </button>
+          <button id="btnGetFal" onclick="takeHafezFal()" class="gold-btn px-6 py-3 rounded-2xl text-sm">
+            🔮 نیت کن و فال بگیر
+          </button>
+        </div>
+      </div>
+      <div id="falBox" class="glass-light rounded-2xl p-6 sm:p-8 text-center space-y-4 border border-amber-400/30">
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span id="falCodeBadge" class="px-4 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">آماده نیت شما</span>
+          <span id="falThemeBadge" class="px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/35 text-rose-200 text-xs font-bold">غزل منتخب یلدا</span>
+        </div>
+        <p id="falPoem" class="text-lg sm:text-2xl font-bold leading-loose text-amber-100 whitespace-pre-line">
+          یوسف گمگشته بازآید به کنعان غم مخور
+          کلبه احزان شود روزی گلستان غم مخور
+        </p>
+        <div class="max-w-2xl mx-auto pt-4 border-t border-white/10 space-y-2">
+          <div class="text-xs font-bold text-amber-400">تعبیر فال:</div>
+          <p id="falMeaning" class="text-sm sm:text-base text-slate-200 leading-relaxed">
+            امید خود را حفظ کنید؛ روزهای خوش، خبرهای شاد و آرامش در راه است و نتیجه‌ی صبرتان به زیبایی نمایان خواهد شد.
+          </p>
+          <p id="falAdvice" class="text-xs text-emerald-300/90 font-semibold"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Poll + Contact -->
+    <section class="grid lg:grid-cols-2 gap-8">
+      <div id="poll" class="glass rounded-3xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 id="pollTitleText" class="text-2xl font-black gold-text">نظرسنجی شب یلدا</h2>
+            <p id="pollQuestionText" class="text-sm text-slate-200 mt-1">دوست دارید بیشترین بخش دورهمی چه باشد؟</p>
+          </div>
+          <span id="pollLockBadge" class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/15 border border-amber-400/35 text-amber-200 shrink-0">
+            هر نفر یک رأی
+          </span>
+        </div>
+        <div id="pollOptionsContainer" class="space-y-3"></div>
+        <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
+          <span id="pollTotalVotes" class="text-amber-200/80 font-bold">مجموع آرا: ۰</span>
+          <span id="pollUserStatus" class="text-emerald-300 font-semibold"></span>
+        </div>
+      </div>
+
+      <div id="contact" class="glass rounded-3xl p-6 sm:p-8 space-y-5">
+        <h2 class="text-2xl font-black gold-text">ارسال پیام به مدیر مراسم</h2>
+        <p class="text-sm text-slate-300">سوال، پیشنهاد یا پیام تبریک خود را مستقیم برای محمد حسین سلمانپور ارسال کنید.</p>
+        <form onsubmit="submitPublicMessage(event)" class="space-y-3">
+          <input id="pubMsgName" type="text" required placeholder="نام و نام خانوادگی" class="w-full px-4 py-3 rounded-xl bg-slate-900/85 border border-white/15 focus:border-amber-400 outline-none text-sm" />
+          <input id="pubMsgPhone" type="text" placeholder="شماره تماس (اختیاری)" class="w-full px-4 py-3 rounded-xl bg-slate-900/85 border border-white/15 focus:border-amber-400 outline-none text-sm" />
+          <textarea id="pubMsgText" rows="3" required placeholder="متن پیام شما..." class="w-full px-4 py-3 rounded-xl bg-slate-900/85 border border-white/15 focus:border-amber-400 outline-none text-sm"></textarea>
+          <button id="btnSendPubMsg" type="submit" class="gold-btn w-full py-3 rounded-xl text-sm">ارسال پیام</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VIEW 2: LOGIN ==================== -->
+  <section id="view-login" class="hidden-view relative z-10 max-w-xl mx-auto px-4 py-12 space-y-6">
+    <div class="glass rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl glow-ring">
+      <div class="text-center space-y-2">
+        <div class="text-4xl">🔐</div>
+        <h2 id="loginTitleText" class="text-2xl font-black gold-text">ورود اختصاصی مهمانان و مدیر</h2>
+        <p class="text-xs text-slate-300">ثبت‌نام عمومی غیرفعال است؛ نام کاربری و رمز عبور توسط مدیر تعیین می‌شود.</p>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="text-xs text-amber-200 block mb-1">نام کاربری</label>
+          <input id="loginUser" type="text" required dir="ltr" placeholder="Username" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 focus:border-amber-400 outline-none text-sm text-left" />
+        </div>
+        <div>
+          <label class="text-xs text-amber-200 block mb-1">رمز عبور</label>
+          <input id="loginPass" type="password" required dir="ltr" placeholder="Password" class="w-full px-4 py-3 rounded-xl bg-slate-900/90 border border-white/15 focus:border-amber-400 outline-none text-sm text-left" />
+        </div>
+        <button id="btnLoginSubmit" type="submit" class="gold-btn w-full py-3.5 rounded-xl text-sm">ورود به حساب</button>
+      </form>
+
+      <div class="pt-4 border-t border-white/10">
+        <button id="btnToggleCredReq" onclick="toggleCredBox()" class="w-full py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-sm font-bold transition">
+          دریافت نام کاربری و رمز عبور
+        </button>
+
+        <div id="credReqBox" class="hidden mt-4 p-4 rounded-2xl bg-slate-900/90 border border-amber-400/30 space-y-4">
+          <p class="text-xs text-amber-100/90 leading-relaxed">
+            شماره همراه خود را <strong>با صفر (مثال: 09123456789)</strong> وارد کنید. اگر مدیر قبلاً برای شما حساب ساخته باشد نام کاربری و رمز عبور نمایش داده می‌شود، در غیر این صورت درخواست شما برای مدیر ثبت می‌گردد.
+          </p>
+          <input id="reqNameInput" type="text" placeholder="نام و نام خانوادگی شما (برای ثبت درخواست)" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 focus:border-amber-400 outline-none text-sm" />
+          <input id="reqPhoneInput" type="text" dir="ltr" placeholder="09123456789" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 focus:border-amber-400 outline-none text-sm text-left" />
+          <button onclick="handleCredentialRequest()" class="gold-btn w-full py-2.5 rounded-xl text-sm">
+            بررسی / ثبت درخواست دریافت حساب
+          </button>
+          <div id="credResultBox" class="hidden p-4 rounded-xl text-sm space-y-2"></div>
+        </div>
+      </div>
+
+      <button onclick="switchView('home')" class="w-full text-center text-xs text-slate-400 hover:text-amber-300 transition">بازگشت به صفحه اصلی</button>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: GUEST PORTAL ==================== -->
+  <section id="view-guest" class="hidden-view relative z-10 max-w-5xl mx-auto px-4 py-8 space-y-8">
+    <div class="flex flex-wrap items-center justify-between gap-4 glass p-5 rounded-3xl">
+      <div>
+        <div class="text-xs text-amber-300">پورتال اختصاصی مهمان</div>
+        <h2 id="guestWelcomeName" class="text-2xl font-black gold-text">خوش آمدید</h2>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-xs font-bold">چاپ کارت VIP</button>
+        <button onclick="logout()" class="px-4 py-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">خروج</button>
+      </div>
+    </div>
+
+    <div id="printableVipCard" class="vip-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-right">
+        <div class="text-xs font-bold text-amber-300 tracking-wider">کارت ورود اختصاصی VIP</div>
+        <h3 id="vipCardGuestName" class="text-2xl sm:text-3xl font-black gold-text">--</h3>
+        <div class="text-sm text-slate-200">مراسم شب یلدا • میزبانی محمد حسین سلمانپور</div>
+        <div id="vipCardDate" class="text-xs text-amber-100/80">دوشنبه ۳۰ آذر ۱۴۰۵ | ۱۹:۳۰ تا ۲۰:۳۰</div>
+        <div id="vipCardAddress" class="text-xs text-amber-100/80">کرج، مهرشهر، بلوار ارم، خیابان ۱۱۶، پلاک ۳۴۴، واحد ۴</div>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <span id="vipCardStatus" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">تأیید شده</span>
+          <span id="vipCardCount" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40">۱ نفر</span>
+        </div>
+      </div>
+      <div class="text-center p-4 rounded-2xl bg-black/40 border border-amber-400/40 shrink-0">
+        <div class="text-[10px] text-amber-200/70 mb-1">کد پذیرش مهمان</div>
+        <div id="vipCardCode" class="text-xl font-black text-amber-300 tracking-widest" dir="ltr">YLD-001</div>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-black gold-text">مدیریت وضعیت حضور</h3>
+        <select id="guestRsvpStatus" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-sm">
+          <option value="تأیید شده">حتماً تشریف می‌آورم (تأیید شده)</option>
+          <option value="در انتظار">هنوز قطعی نیست (در انتظار)</option>
+          <option value="انصراف">متأسفانه نمی‌توانم شرکت کنم</option>
+        </select>
+        <input id="guestRsvpCount" type="number" min="1" max="15" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-white/15 text-sm" placeholder="تعداد نفرات" />
+        <button onclick="saveGuestRsvp()" class="gold-btn w-full py-3 rounded-xl text-sm">ثبت نهایی وضعیت</button>
+      </div>
+
+      <div class="glass rounded-3xl p-6 space-y-4">
+        <h3 class="text-lg font-black gold-text">گفتگوی مستقیم با مدیر</h3>
+        <div id="guestChatLog" class="h-44 overflow-y-auto space-y-2 p-3 rounded-xl bg-slate-950/70 border border-white/10 text-xs"></div>
+        <div class="flex gap-2">
+          <input id="guestChatInput" type="text" placeholder="پیام خود را بنویسید..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm" />
+          <button onclick="sendGuestChat()" class="gold-btn px-5 py-2.5 rounded-xl text-sm">ارسال</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 4: ADMIN PANEL ==================== -->
+  <section id="view-admin" class="hidden-view relative z-10 max-w-7xl mx-auto px-4 py-6">
+    <div class="grid lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-3 glass rounded-3xl p-4 space-y-2 h-fit">
+        <div class="p-3 border-b border-white/10 mb-2">
+          <div class="text-xs text-amber-300">مدیریت کل سایت</div>
+          <div class="text-lg font-black gold-text">Salmanpour.m</div>
+        </div>
+        <button onclick="switchAdminTab('overview', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold bg-amber-500/20 text-amber-200">📊 داشبورد و آمار</button>
+        <button onclick="switchAdminTab('guests', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">👥 مدیریت مهمانان</button>
+        <button onclick="switchAdminTab('requests', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">📱 درخواست‌های رمز <span id="badgeReqCount" class="mr-1 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px]">0</span></button>
+        <button onclick="switchAdminTab('cms', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">🎨 ویرایش کامل سایت و دکمه‌ها</button>
+        <button onclick="switchAdminTab('poll', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">📈 مدیریت نظرسنجی</button>
+        <button onclick="switchAdminTab('messages', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">✉️ صندوق پیام‌ها</button>
+        <button onclick="switchAdminTab('backup', this)" class="admin-tab-btn w-full text-right px-4 py-3 rounded-xl text-sm font-bold hover:bg-white/5">💾 پشتیبان‌گیری JSON</button>
+        <button onclick="logout()" class="w-full text-right px-4 py-3 rounded-xl text-sm font-bold text-rose-300 hover:bg-rose-500/15 mt-4">🚪 خروج از پنل</button>
+      </aside>
+
+      <div class="lg:col-span-9 space-y-6">
+        <div id="admin-tab-overview" class="admin-tab glass rounded-3xl p-6 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-xl font-black gold-text">خلاصه وضعیت مراسم</h3>
+            <button onclick="syncAdminToServer(true)" class="gold-btn px-4 py-2 rounded-xl text-xs">همگام‌سازی فوری با هاست</button>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-light rounded-2xl p-4"><div class="text-xs text-slate-300">تعداد اکانت مهمانان</div><div id="statGuests" class="text-3xl font-black text-amber-300 mt-1">0</div></div>
+            <div class="glass-light rounded-2xl p-4"><div class="text-xs text-slate-300">کل نفرات تأیید شده</div><div id="statConfirmed" class="text-3xl font-black text-emerald-300 mt-1">0</div></div>
+            <div class="glass-light rounded-2xl p-4"><div class="text-xs text-slate-300">درخواست‌های دریافت رمز</div><div id="statReqs" class="text-3xl font-black text-rose-300 mt-1">0</div></div>
+            <div class="glass-light rounded-2xl p-4"><div class="text-xs text-slate-300">پیام‌های دریافتی</div><div id="statMsgs" class="text-3xl font-black text-sky-300 mt-1">0</div></div>
+          </div>
+        </div>
+
+        <div id="admin-tab-guests" class="admin-tab hidden glass rounded-3xl p-6 space-y-6">
+          <h3 class="text-xl font-black gold-text">افزودن مهمان جدید</h3>
+          <form onsubmit="adminAddGuest(event)" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <input id="gName" required placeholder="نام و نام خانوادگی" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm" />
+            <input id="gPhone" dir="ltr" placeholder="شماره با صفر (0912...)" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-left" />
+            <input id="gUser" required dir="ltr" placeholder="نام کاربری" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-left" />
+            <input id="gPass" required dir="ltr" placeholder="رمز عبور" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm text-left" />
+            <input id="gCount" type="number" min="1" value="1" placeholder="تعداد نفرات" class="px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm" />
+            <button type="submit" class="gold-btn py-2.5 rounded-xl text-sm">+ ثبت مهمان</button>
+          </form>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-right">
+              <thead class="text-amber-300 border-b border-white/10">
+                <tr><th class="p-3">نام</th><th class="p-3">شماره</th><th class="p-3">نام کاربری</th><th class="p-3">رمز</th><th class="p-3">نفرات</th><th class="p-3">وضعیت</th><th class="p-3">عملیات</th></tr>
+              </thead>
+              <tbody id="adminGuestsTable" class="divide-y divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="admin-tab-requests" class="admin-tab hidden glass rounded-3xl p-6 space-y-5">
+          <h3 class="text-xl font-black gold-text">ساماندهی شماره‌ها و صدور نام کاربری / رمز</h3>
+          <div id="adminRequestsList" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-tab-cms" class="admin-tab hidden glass rounded-3xl p-6 space-y-5">
+          <h3 class="text-xl font-black gold-text">ویرایش کامل سایت، لوگو و نام تمام دکمه‌ها</h3>
+          <div class="grid sm:grid-cols-2 gap-4 text-sm">
+            <div class="sm:col-span-2 glass-light p-4 rounded-2xl space-y-3">
+              <label class="font-bold text-amber-200 block">آپلود لوگو جدید (یا آدرس URL تصویر)</label>
+              <div class="flex flex-wrap gap-3">
+                <input id="cmsLogoUrl" type="text" dir="ltr" placeholder="https://... یا Data URL" class="flex-1 px-4 py-2 rounded-xl bg-slate-900 border border-white/15 text-left" />
+                <input id="cmsLogoFile" type="file" accept="image/*" onchange="handleLogoUpload(event)" class="text-xs text-slate-300" />
+              </div>
+            </div>
+            <div><label class="text-xs text-amber-200">نام سایت</label><input id="cmsSiteTitle" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div><label class="text-xs text-amber-200">زیرتیتر سایت</label><input id="cmsSiteSub" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div><label class="text-xs text-amber-200">آدرس تصویر پوستر</label><input id="cmsPosterUrl" dir="ltr" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-left" /></div>
+            <div><label class="text-xs text-amber-200">نشان بالای عنوان</label><input id="cmsHeroBadge" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div class="sm:col-span-2"><label class="text-xs text-amber-200">تیتر اصلی</label><input id="cmsHeroTitle" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div class="sm:col-span-2"><label class="text-xs text-amber-200">توضیح اصلی</label><textarea id="cmsHeroDesc" rows="2" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15"></textarea></div>
+            <div><label class="text-xs text-amber-200">زمان مراسم</label><input id="cmsDateText" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div><label class="text-xs text-amber-200">آدرس مراسم</label><input id="cmsAddressText" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            <div class="sm:col-span-2"><label class="text-xs text-amber-200">متن میزبان</label><input id="cmsHostText" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10 space-y-3">
+            <h4 class="font-black text-amber-300 text-sm">ویرایش نام دکمه‌ها</h4>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+              <div><label class="text-[11px] text-slate-300">دکمه ورود منو</label><input id="cmsBtnNavLogin" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه اصلی هیرو</label><input id="cmsBtnHeroPrimary" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه دوم هیرو</label><input id="cmsBtnHeroSecondary" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه کپی آدرس</label><input id="cmsBtnCopyAddr" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه فال حافظ</label><input id="cmsBtnGetFal" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه ارسال پیام</label><input id="cmsBtnSendPubMsg" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div><label class="text-[11px] text-slate-300">دکمه ورود</label><input id="cmsBtnLoginSubmit" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+              <div class="sm:col-span-2"><label class="text-[11px] text-slate-300">دکمه دریافت نام کاربری و رمز</label><input id="cmsBtnToggleCredReq" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15" /></div>
+            </div>
+          </div>
+
+          <button onclick="saveCmsSettings()" class="gold-btn px-8 py-3 rounded-xl text-sm">ذخیره و اعمال فوری تغییرات</button>
+        </div>
+
+        <div id="admin-tab-poll" class="admin-tab hidden glass rounded-3xl p-6 space-y-5">
+          <h3 class="text-xl font-black gold-text">مدیریت کامل نظرسنجی (یک رأی برای هر نفر)</h3>
+          <div class="space-y-3">
+            <div><label class="text-xs text-amber-200">عنوان بخش نظرسنجی</label><input id="cmsPollTitle" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm" /></div>
+            <div><label class="text-xs text-amber-200">سوال نظرسنجی</label><input id="cmsPollQuestion" class="w-full mt-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/15 text-sm" /></div>
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <label class="text-xs text-amber-200">گزینه‌های نظرسنجی</label>
+                <button onclick="adminAddPollOption()" class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-200 text-xs font-bold">+ افزودن گزینه</button>
+              </div>
+              <div id="adminPollOptionsList" class="space-y-2"></div>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="savePollSettings()" class="gold-btn px-6 py-2.5 rounded-xl text-sm">ذخیره نظرسنجی</button>
+              <button onclick="resetPollVotes()" class="px-6 py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-sm font-bold">صفر کردن آرا و بازنشانی قفل</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-tab-messages" class="admin-tab hidden glass rounded-3xl p-6 space-y-4">
+          <h3 class="text-xl font-black gold-text">صندوق پیام‌ها</h3>
+          <div id="adminMessagesList" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-tab-backup" class="admin-tab hidden glass rounded-3xl p-6 space-y-5">
+          <h3 class="text-xl font-black gold-text">پشتیبان‌گیری و بازیابی (JSON)</h3>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="exportBackup()" class="gold-btn px-6 py-3 rounded-xl text-sm">دانلود فایل بکاپ JSON</button>
+            <label class="px-6 py-3 rounded-xl glass cursor-pointer text-sm font-bold text-amber-200">
+              بازیابی از فایل JSON
+              <input type="file" accept=".json" onchange="importBackup(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const API_BASE = 'https://yalda-api.mh-salmanpour1396.workers.dev';
+    const ADMIN_USER = 'Salmanpour.m';
+    const ADMIN_PASS = 'Salmanpour m m';
+    const ADMIN_TOKEN = 'Bearer Salmanpour.m::Salmanpour m m';
+    const STORAGE_KEY = 'yalda_salmanpour_v5';
+    const VOTE_LOCK_KEY = 'yalda_salmanpour_vote_choice';
+
+    const DEFAULT_STATE = {
+      cms: {
+        siteTitle: 'یلدا - سلمانپور',
+        siteSub: 'اولین یلدای حرفه‌ای به میزبانی محمد حسین سلمانپور',
+        logoUrl: '',
+        posterUrl: 'poster.jpg',
+        heroBadge: '🍉 ویژه شب یلدا • دورهمی بزرگ خانوادگی',
+        heroTitle: 'میزبانی از خانواده بزرگ سلمانپور',
+        heroDesc: 'اولین یلدا حرفه‌ای به میزبانی محمد حسین سلمانپور — شبی صمیمی، به‌یادماندنی و پر از شادی در بلندترین شب سال.',
+        dateText: 'دوشنبه ۳۰ آذر ۱۴۰۵ | از ساعت ۱۹:۳۰ تا ۲۰:۳۰',
+        addressText: 'کرج، مهرشهر، بلوار ارم، خیابان ۱۱۶، پلاک ۳۴۴، واحد ۴',
+        hostText: 'محمد حسین سلمانپور • ورود برای عموم خانواده سلمانپور آزاد است!',
+        btnNavLogin: 'ورود مهمانان / مدیر',
+        btnHeroPrimary: 'ورود به پنل و دریافت کارت VIP',
+        btnHeroSecondary: 'گرفتن فال حافظ',
+        btnCopyAddr: 'کپی آدرس',
+        btnGetFal: '🔮 نیت کن و فال بگیر',
+        btnSendPubMsg: 'ارسال پیام',
+        btnLoginSubmit: 'ورود به حساب',
+        btnToggleCredReq: 'دریافت نام کاربری و رمز عبور'
+      },
+      poll: {
+        title: 'نظرسنجی شب یلدا',
+        question: 'دوست دارید بیشترین بخش دورهمی چه باشد؟',
+        roundId: 1,
+        options: [
+          { id: 1, text: 'حافظ‌خوانی و قصه‌گویی', votes: 14 },
+          { id: 2, text: 'مسابقه و بازی‌های خانوادگی', votes: 19 },
+          { id: 3, text: 'پذیرایی و دورهمی صمیمی', votes: 11 }
+        ]
+      },
+      guests: [
+        { id: 1, name: 'علی سلمانپور', phone: '09120000001', username: 'ali.s', password: '1234', count: 2, status: 'تأیید شده', code: 'YLD-101' },
+        { id: 2, name: 'سارا سلمانپور', phone: '09120000002', username: 'sara.s', password: '1234', count: 3, status: 'در انتظار', code: 'YLD-102' }
+      ],
+      credRequests: [],
+      messages: []
+    };
+
+    let state = loadState();
+    let currentUser = null;
+    let lastFalData = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          cms: { ...DEFAULT_STATE.cms, ...(parsed.cms || {}) },
+          poll: { ...DEFAULT_STATE.poll, ...(parsed.poll || {}) }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyCmsToDom();
+      renderPoll();
+      updateAdminBadges();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    async function syncFromServerState() {
+      try {
+        const res = await fetch(`${API_BASE}/api/state`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.ok && data.poll) {
+          state.poll = data.poll;
+          saveState();
+        }
+      } catch {}
+    }
+
+    async function syncAdminToServer(notify = false) {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/sync`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: ADMIN_TOKEN
+          },
+          body: JSON.stringify({
+            poll: state.poll,
+            guests: state.guests,
+            credRequests: state.credRequests,
+            messages: state.messages
+          })
+        });
+        const data = await res.json();
+        if (data.ok && notify) showToast('اطلاعات با هاست همگام‌سازی شد');
+      } catch {
+        if (notify) showToast('همگام‌سازی با هاست انجام نشد');
+      }
+    }
+
+    async function pullAdminFromServer() {
+      try {
+        const res = await fetch(`${API_BASE}/api/admin/pull`, {
+          headers: { Authorization: ADMIN_TOKEN }
+        });
+        const data = await res.json();
+        if (data.ok && data.db) {
+          state.poll = data.db.poll || state.poll;
+          state.guests = Array.isArray(data.db.guests) ? data.db.guests : state.guests;
+          state.credRequests = Array.isArray(data.db.credRequests) ? data.db.credRequests : state.credRequests;
+          state.messages = Array.isArray(data.db.messages) ? data.db.messages : state.messages;
+          saveState();
+          renderAdminAll();
+        }
+      } catch {}
+    }
+
+    function applyCmsToDom() {
+      const c = state.cms;
+      document.getElementById('docTitle').textContent = `${c.siteTitle} | ${c.siteSub}`;
+      document.getElementById('navSiteTitle').textContent = c.siteTitle;
+      document.getElementById('navSiteSub').textContent = c.siteSub;
+      document.getElementById('heroBadge').textContent = c.heroBadge;
+      document.getElementById('heroTitle').textContent = c.heroTitle;
+      document.getElementById('heroDesc').textContent = c.heroDesc;
+      document.getElementById('evtDateText').textContent = c.dateText;
+      document.getElementById('evtAddressText').textContent = c.addressText;
+      document.getElementById('evtHostText').textContent = c.hostText;
+      document.getElementById('btnNavLogin').textContent = currentUser ? (currentUser.role === 'admin' ? 'پنل مدیریت' : 'پورتال من') : c.btnNavLogin;
+      document.getElementById('btnHeroPrimary').textContent = c.btnHeroPrimary;
+      document.getElementById('btnHeroSecondary').textContent = c.btnHeroSecondary;
+      document.getElementById('btnCopyAddr').textContent = c.btnCopyAddr;
+      document.getElementById('btnGetFal').textContent = c.btnGetFal;
+      document.getElementById('btnSendPubMsg').textContent = c.btnSendPubMsg;
+      document.getElementById('btnLoginSubmit').textContent = c.btnLoginSubmit;
+      document.getElementById('btnToggleCredReq').textContent = c.btnToggleCredReq;
+
+      const poster = document.getElementById('heroPosterImg');
+      if (c.posterUrl) {
+        poster.src = c.posterUrl;
+        poster.style.display = 'block';
+        document.getElementById('posterFallback').classList.add('hidden');
+      }
+      if (c.logoUrl) {
+        document.getElementById('navLogoContainer').innerHTML = `<img src="${c.logoUrl}" alt="لوگو" class="w-full h-full object-cover"/>`;
+      }
+      document.getElementById('vipCardDate').textContent = c.dateText;
+      document.getElementById('vipCardAddress').textContent = c.addressText;
+    }
+
+    function switchView(name) {
+      ['home', 'login', 'guest', 'admin'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.toggle('hidden-view', v !== name);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (name === 'admin') {
+        populateCmsForm();
+        renderAdminAll();
+        pullAdminFromServer();
+      }
+    }
+
+    function handleAuthBtn() {
+      if (!currentUser) return switchView('login');
+      switchView(currentUser.role === 'admin' ? 'admin' : 'guest');
+    }
+
+    function logout() {
+      currentUser = null;
+      applyCmsToDom();
+      switchView('home');
+      showToast('با موفقیت خارج شدید');
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const u = document.getElementById('loginUser').value.trim();
+      const p = document.getElementById('loginPass').value;
+      if (u === ADMIN_USER && p === ADMIN_PASS) {
+        currentUser = { role: 'admin' };
+        applyCmsToDom();
+        switchView('admin');
+        await pullAdminFromServer();
+        showToast('خوش آمدید مدیر عزیز');
+        return;
+      }
+      const g = state.guests.find(x => x.username === u && x.password === p);
+      if (g) {
+        currentUser = { role: 'guest', guestId: g.id };
+        applyCmsToDom();
+        loadGuestPortal(g);
+        switchView('guest');
+        showToast(`خوش آمدید ${g.name}`);
+      } else {
+        showToast('نام کاربری یا رمز عبور اشتباه است');
+      }
+    }
+
+    function toggleCredBox() {
+      document.getElementById('credReqBox').classList.toggle('hidden');
+    }
+
+    async function handleCredentialRequest() {
+      const name = document.getElementById('reqNameInput').value.trim();
+      const phone = document.getElementById('reqPhoneInput').value.trim();
+      const box = document.getElementById('credResultBox');
+      box.classList.remove('hidden');
+
+      if (!/^0\d{10}$/.test(phone)) {
+        box.className = 'p-4 rounded-xl text-sm bg-rose-500/20 border border-rose-400/40 text-rose-200';
+        box.textContent = 'لطفاً شماره موبایل ۱۱ رقمی خود را با صفر اول وارد کنید (مثال: 09123456789).';
+        return;
+      }
+
+      const existing = state.guests.find(g => g.phone === phone);
+      if (existing) {
+        box.className = 'p-4 rounded-xl text-sm bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 space-y-1';
+        box.innerHTML = `
+          <div class="font-bold text-emerald-300">✅ حساب شما آماده است!</div>
+          <div>نام کاربری: <strong dir="ltr" class="text-amber-300">${existing.username}</strong></div>
+          <div>رمز عبور: <strong dir="ltr" class="text-amber-300">${existing.password}</strong></div>
+        `;
+        return;
+      }
+
+      if (!state.credRequests.find(r => r.phone === phone)) {
+        state.credRequests.unshift({
+          id: Date.now(),
+          name: name || 'مهمان خانواده سلمانپور',
+          phone,
+          status: 'در انتظار',
+          createdAt: new Date().toLocaleDateString('fa-IR')
+        });
+        saveState();
+        await syncAdminToServer(false);
+      }
+      box.className = 'p-4 rounded-xl text-sm bg-amber-500/20 border border-amber-400/40 text-amber-100';
+      box.textContent = 'درخواست شما ثبت شد! پس از تأیید مدیر، با وارد کردن همین شماره نام کاربری و رمز شما نمایش داده می‌شود.';
+      showToast('درخواست دریافت رمز ثبت شد');
+    }
+
+    // ==================== SINGLE-VOTE POLL ====================
+    function getMyVote() {
+      try {
+        const raw = localStorage.getItem(VOTE_LOCK_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed.roundId !== (state.poll.roundId || 1)) return null;
+        return parsed.optionId;
+      } catch {
+        return null;
+      }
+    }
+
+    function renderPoll() {
+      document.getElementById('pollTitleText').textContent = state.poll.title;
+      document.getElementById('pollQuestionText').textContent = state.poll.question;
+      const total = state.poll.options.reduce((s, o) => s + (o.votes || 0), 0);
+      const myChoice = getMyVote();
+      const hasVoted = myChoice !== null;
+
+      document.getElementById('pollTotalVotes').textContent = `مجموع آرا: ${total.toLocaleString('fa-IR')}`;
+      document.getElementById('pollUserStatus').textContent = hasVoted ? '✅ رأی شما ثبت شده است' : 'یک گزینه را انتخاب کنید';
+      document.getElementById('pollLockBadge').textContent = hasVoted ? 'رأی ثبت شد' : 'هر نفر یک رأی';
+
+      const c = document.getElementById('pollOptionsContainer');
+      c.innerHTML = state.poll.options.map(o => {
+        const pct = total ? Math.round((o.votes / total) * 100) : 0;
+        const isMine = myChoice === o.id;
+        return `
+          <button onclick="votePoll(${o.id})" ${hasVoted ? 'disabled' : ''}
+            class="w-full text-right p-4 rounded-2xl relative overflow-hidden transition-all border ${
+              isMine
+                ? 'border-emerald-400/80 bg-emerald-500/10 shadow-[0_0_20px_rgba(16,185,129,0.2)]'
+                : hasVoted
+                  ? 'border-white/10 bg-white/5 opacity-85 cursor-not-allowed'
+                  : 'border-white/15 bg-white/5 hover:border-amber-400/70 hover:bg-amber-500/10 cursor-pointer'
+            }">
+            <div class="poll-bar absolute inset-y-0 right-0 ${isMine ? 'bg-emerald-500/25' : 'bg-gradient-to-l from-amber-500/30 to-rose-500/15'}" style="width:${hasVoted ? pct : Math.round(pct * 0.6)}%"></div>
+            <div class="relative flex items-center justify-between gap-3 text-sm font-bold">
+              <span class="flex items-center gap-2">
+                ${isMine ? '<span class="text-emerald-300 text-base">✔</span>' : '<span class="w-2.5 h-2.5 rounded-full bg-amber-300/70 inline-block"></span>'}
+                <span>${o.text}</span>
+              </span>
+              <span class="${isMine ? 'text-emerald-300' : 'text-amber-300'} font-black">${pct}% <span class="text-xs font-normal opacity-80">(${(o.votes || 0).toLocaleString('fa-IR')})</span></span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function votePoll(id) {
+      if (getMyVote() !== null) {
+        showToast('شما قبلاً در این نظرسنجی رأی داده‌اید!');
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/api/vote`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ optionId: id })
+        });
+        const data = await res.json();
+        if (data.poll) state.poll = data.poll;
+        localStorage.setItem(VOTE_LOCK_KEY, JSON.stringify({
+          roundId: state.poll.roundId || 1,
+          optionId: data.votedOptionId || id
+        }));
+        saveState();
+        showToast(res.ok ? 'رأی شما در هاست ثبت شد! 🎉' : (data.error || 'رأی شما قبلاً ثبت شده است.'));
+        return;
+      } catch {}
+
+      const opt = state.poll.options.find(o => o.id === id);
+      if (!opt) return;
+      opt.votes = (opt.votes || 0) + 1;
+      localStorage.setItem(VOTE_LOCK_KEY, JSON.stringify({ roundId: state.poll.roundId || 1, optionId: id }));
+      saveState();
+      showToast('رأی شما ثبت شد!');
+    }
+
+    // Guest Portal
+    function loadGuestPortal(g) {
+      document.getElementById('guestWelcomeName').textContent = `خوش آمدید، ${g.name}`;
+      document.getElementById('vipCardGuestName').textContent = g.name;
+      document.getElementById('vipCardStatus').textContent = g.status;
+      document.getElementById('vipCardCount').textContent = `${g.count} نفر`;
+      document.getElementById('vipCardCode').textContent = g.code;
+      document.getElementById('guestRsvpStatus').value = g.status;
+      document.getElementById('guestRsvpCount').value = g.count;
+      renderGuestChat(g);
+    }
+
+    async function saveGuestRsvp() {
+      const g = state.guests.find(x => x.id === currentUser?.guestId);
+      if (!g) return;
+      g.status = document.getElementById('guestRsvpStatus').value;
+      g.count = Math.max(1, parseInt(document.getElementById('guestRsvpCount').value || '1', 10));
+      saveState();
+      loadGuestPortal(g);
+      await syncAdminToServer(false);
+      showToast('وضعیت حضور شما ذخیره شد');
+    }
+
+    async function sendGuestChat() {
+      const g = state.guests.find(x => x.id === currentUser?.guestId);
+      const inp = document.getElementById('guestChatInput');
+      if (!g || !inp.value.trim()) return;
+      const text = inp.value.trim();
+      state.messages.unshift({
+        id: Date.now(),
+        sender: g.name,
+        phone: g.phone,
+        text,
+        reply: '',
+        type: 'عضو',
+        date: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })
+      });
+      inp.value = '';
+      saveState();
+      renderGuestChat(g);
+      await syncAdminToServer(false);
+      showToast('پیام شما برای مدیر ارسال شد');
+    }
+
+    function renderGuestChat(g) {
+      const log = document.getElementById('guestChatLog');
+      const list = state.messages.filter(m => m.sender === g.name || m.phone === g.phone);
+      log.innerHTML = list.length ? list.map(m => `
+        <div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/20">
+          <div class="text-amber-200">${m.text}</div>
+          ${m.reply ? `<div class="mt-1.5 pt-1.5 border-t border-white/10 text-emerald-300">پاسخ مدیر: ${m.reply}</div>` : '<div class="text-[10px] text-slate-400 mt-1">در انتظار پاسخ مدیر...</div>'}
+        </div>
+      `).join('') : '<div class="text-slate-400 text-center py-6">هنوز پیامی ارسال نکرده‌اید.</div>';
+    }
+
+    async function submitPublicMessage(e) {
+      e.preventDefault();
+      const payload = {
+        sender: document.getElementById('pubMsgName').value.trim(),
+        phone: document.getElementById('pubMsgPhone').value.trim(),
+        text: document.getElementById('pubMsgText').value.trim(),
+        type: 'عمومی'
+      };
+      try {
+        await fetch(`${API_BASE}/api/message`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch {}
+      state.messages.unshift({
+        id: Date.now(),
+        ...payload,
+        reply: '',
+        date: new Date().toLocaleDateString('fa-IR')
+      });
+      e.target.reset();
+      saveState();
+      showToast('پیام شما با موفقیت به مدیر ارسال شد');
+    }
+
+    // Admin
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('bg-amber-500/20', 'text-amber-200'));
+      btn?.classList?.add('bg-amber-500/20', 'text-amber-200');
+      renderAdminAll();
+    }
+
+    function updateAdminBadges() {
+      const pending = state.credRequests.filter(r => r.status === 'در انتظار').length;
+      document.getElementById('badgeReqCount').textContent = pending;
+      document.getElementById('statGuests').textContent = state.guests.length;
+      document.getElementById('statConfirmed').textContent = state.guests.filter(g => g.status === 'تأیید شده').reduce((s, g) => s + Number(g.count || 1), 0);
+      document.getElementById('statReqs').textContent = pending;
+      document.getElementById('statMsgs').textContent = state.messages.length;
+    }
+
+    function renderAdminAll() {
+      updateAdminBadges();
+      document.getElementById('adminGuestsTable').innerHTML = state.guests.map(g => `
+        <tr>
+          <td class="p-3 font-bold">${g.name}</td>
+          <td class="p-3" dir="ltr">${g.phone || '-'}</td>
+          <td class="p-3" dir="ltr">${g.username}</td>
+          <td class="p-3" dir="ltr">${g.password}</td>
+          <td class="p-3">${g.count}</td>
+          <td class="p-3"><span class="px-2 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-200">${g.status}</span></td>
+          <td class="p-3"><button onclick="adminDeleteGuest(${g.id})" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs">حذف</button></td>
+        </tr>
+      `).join('');
+
+      const reqEl = document.getElementById('adminRequestsList');
+      reqEl.innerHTML = state.credRequests.length ? state.credRequests.map(r => `
+        <div class="glass-light rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-amber-200">${r.name} <span class="text-xs text-slate-400">(${r.createdAt})</span></div>
+            <div class="text-sm" dir="ltr">${r.phone}</div>
+          </div>
+          <div class="flex flex-wrap gap-2 items-center">
+            <input id="reqU_${r.id}" dir="ltr" placeholder="Username" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs w-28" />
+            <input id="reqP_${r.id}" dir="ltr" placeholder="Password" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs w-28" />
+            <button onclick="adminApproveRequest(${r.id})" class="gold-btn px-3 py-1.5 rounded-lg text-xs">صدور حساب</button>
+          </div>
+        </div>
+      `).join('') : '<div class="text-slate-400 text-sm">فعلاً درخواستی ثبت نشده است.</div>';
+
+      document.getElementById('cmsPollTitle').value = state.poll.title;
+      document.getElementById('cmsPollQuestion').value = state.poll.question;
+      document.getElementById('adminPollOptionsList').innerHTML = state.poll.options.map((o, idx) => `
+        <div class="flex gap-2">
+          <input value="${o.text}" onchange="state.poll.options[${idx}].text=this.value" class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-white/15 text-sm" />
+          <button onclick="state.poll.options.splice(${idx},1); saveState(); renderAdminAll();" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs">حذف</button>
+        </div>
+      `).join('');
+
+      const msgEl = document.getElementById('adminMessagesList');
+      msgEl.innerHTML = state.messages.length ? state.messages.map(m => `
+        <div class="glass-light rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-xs"><strong class="text-amber-300">${m.sender} (${m.type})</strong><span class="text-slate-400">${m.date}</span></div>
+          <p class="text-sm">${m.text}</p>
+          <div class="flex gap-2">
+            <input id="rep_${m.id}" value="${m.reply || ''}" placeholder="پاسخ مدیر..." class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 border border-white/15 text-xs" />
+            <button onclick="adminReplyMsg(${m.id})" class="gold-btn px-3 py-1.5 rounded-lg text-xs">ثبت پاسخ</button>
+          </div>
+        </div>
+      `).join('') : '<div class="text-slate-400 text-sm">پیامی وجود ندارد.</div>';
+    }
+
+    async function adminAddGuest(e) {
+      e.preventDefault();
+      state.guests.push({
+        id: Date.now(),
+        name: document.getElementById('gName').value.trim(),
+        phone: document.getElementById('gPhone').value.trim(),
+        username: document.getElementById('gUser').value.trim(),
+        password: document.getElementById('gPass').value,
+        count: Number(document.getElementById('gCount').value || 1),
+        status: 'در انتظار',
+        code: 'YLD-' + Math.floor(100 + Math.random() * 899)
+      });
+      e.target.reset();
+      saveState();
+      renderAdminAll();
+      await syncAdminToServer(false);
+      showToast('مهمان با موفقیت اضافه شد');
+    }
+
+    async function adminDeleteGuest(id) {
+      state.guests = state.guests.filter(g => g.id !== id);
+      saveState();
+      renderAdminAll();
+      await syncAdminToServer(false);
+      showToast('مهمان حذف شد');
+    }
+
+    async function adminApproveRequest(id) {
+      const r = state.credRequests.find(x => x.id === id);
+      const u = document.getElementById(`reqU_${id}`).value.trim();
+      const p = document.getElementById(`reqP_${id}`).value.trim();
+      if (!r || !u || !p) return showToast('نام کاربری و رمز را وارد کنید');
+      state.guests.push({ id: Date.now(), name: r.name, phone: r.phone, username: u, password: p, count: 1, status: 'در انتظار', code: 'YLD-' + Math.floor(100 + Math.random() * 899) });
+      state.credRequests = state.credRequests.filter(x => x.id !== id);
+      saveState();
+      renderAdminAll();
+      await syncAdminToServer(false);
+      showToast('حساب مهمان صادر شد');
+    }
+
+    async function adminReplyMsg(id) {
+      const m = state.messages.find(x => x.id === id);
+      if (m) {
+        m.reply = document.getElementById(`rep_${id}`).value.trim();
+        saveState();
+        await syncAdminToServer(false);
+        showToast('پاسخ ذخیره شد');
+      }
+    }
+
+    function adminAddPollOption() {
+      state.poll.options.push({ id: Date.now(), text: 'گزینه جدید', votes: 0 });
+      saveState();
+      renderAdminAll();
+    }
+
+    async function savePollSettings() {
+      state.poll.title = document.getElementById('cmsPollTitle').value.trim();
+      state.poll.question = document.getElementById('cmsPollQuestion').value.trim();
+      saveState();
+      await syncAdminToServer(true);
+      showToast('تنظیمات نظرسنجی ذخیره شد');
+    }
+
+    async function resetPollVotes() {
+      state.poll.options.forEach(o => o.votes = 0);
+      state.poll.roundId = (state.poll.roundId || 1) + 1;
+      localStorage.removeItem(VOTE_LOCK_KEY);
+      saveState();
+      await syncAdminToServer(true);
+      showToast('تمام آرا صفر شد و قفل رأی برای دور جدید باز شد');
+    }
+
+    function populateCmsForm() {
+      const c = state.cms;
+      document.getElementById('cmsLogoUrl').value = c.logoUrl || '';
+      document.getElementById('cmsSiteTitle').value = c.siteTitle;
+      document.getElementById('cmsSiteSub').value = c.siteSub;
+      document.getElementById('cmsPosterUrl').value = c.posterUrl;
+      document.getElementById('cmsHeroBadge').value = c.heroBadge;
+      document.getElementById('cmsHeroTitle').value = c.heroTitle;
+      document.getElementById('cmsHeroDesc').value = c.heroDesc;
+      document.getElementById('cmsDateText').value = c.dateText;
+      document.getElementById('cmsAddressText').value = c.addressText;
+      document.getElementById('cmsHostText').value = c.hostText;
+      document.getElementById('cmsBtnNavLogin').value = c.btnNavLogin;
+      document.getElementById('cmsBtnHeroPrimary').value = c.btnHeroPrimary;
+      document.getElementById('cmsBtnHeroSecondary').value = c.btnHeroSecondary;
+      document.getElementById('cmsBtnCopyAddr').value = c.btnCopyAddr;
+      document.getElementById('cmsBtnGetFal').value = c.btnGetFal;
+      document.getElementById('cmsBtnSendPubMsg').value = c.btnSendPubMsg;
+      document.getElementById('cmsBtnLoginSubmit').value = c.btnLoginSubmit;
+      document.getElementById('cmsBtnToggleCredReq').value = c.btnToggleCredReq;
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('cmsLogoUrl').value = reader.result;
+        showToast('لوگو بارگذاری شد؛ دکمه ذخیره را بزنید');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveCmsSettings() {
+      state.cms = {
+        logoUrl: document.getElementById('cmsLogoUrl').value.trim(),
+        siteTitle: document.getElementById('cmsSiteTitle').value.trim(),
+        siteSub: document.getElementById('cmsSiteSub').value.trim(),
+        posterUrl: document.getElementById('cmsPosterUrl').value.trim(),
+        heroBadge: document.getElementById('cmsHeroBadge').value.trim(),
+        heroTitle: document.getElementById('cmsHeroTitle').value.trim(),
+        heroDesc: document.getElementById('cmsHeroDesc').value.trim(),
+        dateText: document.getElementById('cmsDateText').value.trim(),
+        addressText: document.getElementById('cmsAddressText').value.trim(),
+        hostText: document.getElementById('cmsHostText').value.trim(),
+        btnNavLogin: document.getElementById('cmsBtnNavLogin').value.trim(),
+        btnHeroPrimary: document.getElementById('cmsBtnHeroPrimary').value.trim(),
+        btnHeroSecondary: document.getElementById('cmsBtnHeroSecondary').value.trim(),
+        btnCopyAddr: document.getElementById('cmsBtnCopyAddr').value.trim(),
+        btnGetFal: document.getElementById('cmsBtnGetFal').value.trim(),
+        btnSendPubMsg: document.getElementById('cmsBtnSendPubMsg').value.trim(),
+        btnLoginSubmit: document.getElementById('cmsBtnLoginSubmit').value.trim(),
+        btnToggleCredReq: document.getElementById('cmsBtnToggleCredReq').value.trim()
+      };
+      saveState();
+      showToast('تمام تغییرات و نام دکمه‌ها اعمال شد!');
+    }
+
+    function exportBackup() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = 'yalda-salmanpour-backup.json';
+      a.click();
+    }
+
+    function importBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { state = JSON.parse(r.result); saveState(); renderAdminAll(); showToast('اطلاعات بازیابی شد'); }
+        catch { showToast('فایل نامعتبر است'); }
+      };
+      r.readAsText(file);
+    }
+
+    function copyAddress() {
+      navigator.clipboard?.writeText(state.cms.addressText);
+      showToast('نشانی مراسم کپی شد!');
+    }
+
+    const HAFEZ_FALS = [
+      {
+        theme: 'مژده وصال و امید',
+        poem: 'الا یا ایها الساقی ادر کأسا و ناولها\nکه عشق آسان نمود اول ولی افتاد مشکل‌ها',
+        meaning: 'آغاز راهی که در ذهن دارید کمی آزمون و صبر می‌خواهد، اما پایانش روشن و دل‌نشین است.',
+        advice: 'توصیه یلدایی: در تصمیم‌های مهم با بزرگ‌ترهای خانواده مشورت کنید.'
+      },
+      {
+        theme: 'گشایش و روشنایی',
+        poem: 'دوش دیدم که ملائک در میخانه زدند\nگل آدم بسرشتند و به پیمانه زدند',
+        meaning: 'گره‌ای که مدتی فکرتان را درگیر کرده بود به زودی باز می‌شود و آرامش به جمعتان برمی‌گردد.',
+        advice: 'توصیه یلدایی: از فرصت‌های این ماه برای آشتی و گفتگوی صمیمی استفاده کنید.'
+      },
+      {
+        theme: 'نوید خبر خوش',
+        poem: 'یوسف گمگشته بازآید به کنعان غم مخور\nکلبه احزان شود روزی گلستان غم مخور',
+        meaning: 'انتظار شما به ثمر می‌نشیند و خبری که مدت‌ها در انتظارش بودید در راه است.',
+        advice: 'توصیه یلدایی: ناامیدی را کنار بگذارید و قدم اول را محکم بردارید.'
+      },
+      {
+        theme: 'پایان خستگی‌ها',
+        poem: 'رسید مژده که ایام غم نخواهد ماند\nچنان نماند چنین نیز هم نخواهد ماند',
+        meaning: 'دوره فشار و دل‌نگرانی رو به اتمام است و فصل تازه‌ای از برکت و شادی آغاز می‌شود.',
+        advice: 'توصیه یلدایی: قدر لحظه‌های ساده و کنار هم بودن را بدانید.'
+      },
+      {
+        theme: 'محبت و دوستی',
+        poem: 'درخت دوستی بنشان که کام دل به بار آرد\nنهال دشمنی برکن که رنج بی‌شمار آرد',
+        meaning: 'گذشت و خوش‌زبانی در این مقطع بیشترین سود را برای شما و اطرافیانتان به همراه دارد.',
+        advice: 'توصیه یلدایی: یک پیام کوتاه به کسی که مدتی از او بی‌خبرید بفرستید.'
+      },
+      {
+        theme: 'بخت بیدار',
+        poem: 'مژده ای دل که مسیحا نفسی می‌آید\nکه ز انفاس خوشش بوی کسی می‌آید',
+        meaning: 'کمک و همراهی غیرمنتظره‌ای به شما می‌رسد که مسیر کارتان را هموار می‌کند.',
+        advice: 'توصیه یلدایی: گوش‌به‌زنگ پیشنهادهای تازه باشید.'
+      }
+    ];
+
+    function takeHafezFal() {
+      const serial = Math.floor(1 + Math.random() * 6460000).toLocaleString('fa-IR');
+      const chosen = HAFEZ_FALS[Math.floor(Math.random() * HAFEZ_FALS.length)];
+      lastFalData = { serial, ...chosen };
+
+      document.getElementById('falCodeBadge').textContent = `شماره فال اختصاصی: ${serial}`;
+      document.getElementById('falThemeBadge').textContent = `تعبیر محور: ${chosen.theme}`;
+      document.getElementById('falPoem').textContent = chosen.poem;
+      document.getElementById('falMeaning').textContent = chosen.meaning;
+      document.getElementById('falAdvice').textContent = chosen.advice;
+      showToast('فال و تعبیر شما آماده شد 🔮');
+    }
+
+    async function copyHafezFal() {
+      if (!lastFalData) {
+        showToast('ابتدا روی «نیت کن و فال بگیر» بزنید.');
+        return;
+      }
+      const text = `فال حافظ (${lastFalData.serial}) — ${lastFalData.theme}\n\n${lastFalData.poem}\n\nتعبیر: ${lastFalData.meaning}\n${lastFalData.advice}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('متن و تعبیر فال کپی شد.');
+      } catch {
+        showToast('امکان کپی خودکار در این مرورگر نیست.');
+      }
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-21T16:00:00Z').getTime();
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('cdDays').textContent = Math.floor(diff / 86400000);
+      document.getElementById('cdHours').textContent = Math.floor((diff % 86400000) / 3600000);
+      document.getElementById('cdMins').textContent = Math.floor((diff % 3600000) / 60000);
+      document.getElementById('cdSecs').textContent = Math.floor((diff % 60000) / 1000);
+    }
+
+    const pWrap = document.getElementById('particles');
+    for (let i = 0; i < 22; i++) {
+      const d = document.createElement('div');
+      const sz = 4 + Math.random() * 6;
+      d.className = 'particle';
+      d.style.width = sz + 'px';
+      d.style.height = sz + 'px';
+      d.style.left = Math.random() * 100 + 'vw';
+      d.style.background = i % 3 === 0 ? 'rgba(244, 63, 94, 0.45)' : 'rgba(245, 200, 91, 0.55)';
+      d.style.animationDuration = (11 + Math.random() * 14) + 's';
+      d.style.animationDelay = (Math.random() * 10) + 's';
+      pWrap.appendChild(d);
+    }
+
+    applyCmsToDom();
+    renderPoll();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    syncFromServerState();
+  </script>
+</body>
+</html>
